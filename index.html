@@ -1,0 +1,1381 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>Buku Tamu — Puncak Distoroto</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Syne:wght@600;700;800&display=swap" rel="stylesheet">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js" defer></script>
+<style>
+/* ========== CSS Variables ========== */
+:root {
+  --forest: #0f1f17;
+  --moss: #2d6a4f;
+  --fern: #52b788;
+  --mist: #e8f4ee;
+  --stone: #8c9a8e;
+  --earth: #5c4033;
+  --summit: #f4a259;
+  --white: #ffffff;
+  --ink: #111c15;
+
+  --radius: 16px;
+  --radius-sm: 10px;
+  --glass-bg: rgba(15, 31, 23, 0.55);
+  --glass-border: rgba(82, 183, 136, 0.15);
+  --glass-shadow: 0 8px 32px rgba(0,0,0,0.35);
+  --transition: 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* ========== Reset & Base ========== */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+html {
+  scroll-behavior: smooth;
+  -webkit-tap-highlight-color: transparent;
+}
+
+body {
+  font-family: 'Inter', system-ui, -apple-system, sans-serif;
+  background: var(--forest);
+  color: var(--mist);
+  min-height: 100dvh;
+  overflow-x: hidden;
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* ========== Animated Background ========== */
+body::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  background:
+    radial-gradient(ellipse 600px 400px at 20% 10%, rgba(45,106,79,0.25), transparent),
+    radial-gradient(ellipse 500px 500px at 80% 90%, rgba(82,183,136,0.1), transparent),
+    radial-gradient(ellipse 400px 300px at 50% 50%, rgba(244,162,89,0.06), transparent);
+  z-index: 0;
+  pointer-events: none;
+  animation: bgShift 12s ease-in-out infinite alternate;
+}
+
+@keyframes bgShift {
+  0% { opacity: 0.7; }
+  100% { opacity: 1; }
+}
+
+/* Floating particles */
+body::after {
+  content: '';
+  position: fixed;
+  top: -50%;
+  left: -50%;
+  width: 200%;
+  height: 200%;
+  background-image:
+    radial-gradient(1.5px 1.5px at 10% 20%, rgba(82,183,136,0.3), transparent),
+    radial-gradient(1px 1px at 30% 60%, rgba(244,162,89,0.2), transparent),
+    radial-gradient(1.5px 1.5px at 60% 30%, rgba(82,183,136,0.2), transparent),
+    radial-gradient(1px 1px at 80% 70%, rgba(232,244,238,0.15), transparent),
+    radial-gradient(1px 1px at 50% 80%, rgba(82,183,136,0.25), transparent),
+    radial-gradient(1.5px 1.5px at 90% 10%, rgba(244,162,89,0.15), transparent);
+  z-index: 0;
+  pointer-events: none;
+  animation: floatParticles 20s linear infinite;
+}
+
+@keyframes floatParticles {
+  0% { transform: translate(0, 0); }
+  100% { transform: translate(-5%, -5%); }
+}
+
+/* ========== Layout ========== */
+.app {
+  position: relative;
+  z-index: 1;
+  max-width: 480px;
+  margin: 0 auto;
+  padding: 16px 16px 40px;
+  min-height: 100dvh;
+}
+
+.screen {
+  display: none;
+  flex-direction: column;
+  gap: 16px;
+  animation: screenIn 0.5s ease-out;
+}
+
+.screen.active {
+  display: flex;
+}
+
+@keyframes screenIn {
+  0% { opacity: 0; transform: translateY(24px); }
+  100% { opacity: 1; transform: translateY(0); }
+}
+
+/* ========== Typography ========== */
+h1, h2, h3, h4, .heading {
+  font-family: 'Syne', sans-serif;
+  font-weight: 700;
+  line-height: 1.2;
+}
+
+/* ========== Hero Section ========== */
+.hero {
+  text-align: center;
+  padding: 32px 8px 16px;
+}
+
+.eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  background: rgba(45, 106, 79, 0.3);
+  border: 1px solid rgba(82, 183, 136, 0.25);
+  color: var(--fern);
+  font-size: 0.75rem;
+  font-weight: 600;
+  padding: 6px 14px;
+  border-radius: 100px;
+  letter-spacing: 0.03em;
+  margin-bottom: 20px;
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+}
+
+.hero-icon {
+  font-size: 3rem;
+  display: block;
+  margin-bottom: 12px;
+  animation: mountainFloat 3s ease-in-out infinite;
+  filter: drop-shadow(0 4px 12px rgba(244,162,89,0.3));
+}
+
+@keyframes mountainFloat {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-6px); }
+}
+
+.hero h1 {
+  font-size: 1.75rem;
+  color: var(--white);
+  margin-bottom: 12px;
+  letter-spacing: -0.02em;
+}
+
+.hero h1 .accent {
+  color: var(--summit);
+  position: relative;
+}
+
+.hero h1 .accent::after {
+  content: '';
+  position: absolute;
+  bottom: -2px;
+  left: 0;
+  width: 100%;
+  height: 3px;
+  background: linear-gradient(90deg, var(--summit), transparent);
+  border-radius: 2px;
+}
+
+.hero .subtitle {
+  font-size: 0.875rem;
+  color: var(--stone);
+  max-width: 340px;
+  margin: 0 auto;
+  line-height: 1.65;
+}
+
+/* ========== Glass Card ========== */
+.card {
+  background: var(--glass-bg);
+  backdrop-filter: blur(20px) saturate(1.5);
+  -webkit-backdrop-filter: blur(20px) saturate(1.5);
+  border: 1px solid var(--glass-border);
+  border-radius: var(--radius);
+  padding: 20px;
+  box-shadow: var(--glass-shadow);
+  transition: var(--transition);
+}
+
+.card:hover {
+  border-color: rgba(82, 183, 136, 0.25);
+}
+
+.card-title {
+  font-family: 'Syne', sans-serif;
+  font-size: 0.95rem;
+  font-weight: 700;
+  color: var(--white);
+  margin-bottom: 16px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.card-title .emoji {
+  font-size: 1.1rem;
+}
+
+/* ========== Auto-time Card ========== */
+.time-card {
+  background: linear-gradient(135deg, rgba(45,106,79,0.4), rgba(15,31,23,0.6));
+  text-align: center;
+  padding: 16px 20px;
+}
+
+.time-card .card-title {
+  justify-content: center;
+  margin-bottom: 8px;
+  font-size: 0.85rem;
+  color: var(--fern);
+}
+
+.time-display {
+  font-family: 'Syne', sans-serif;
+  font-size: 1.25rem;
+  font-weight: 700;
+  color: var(--white);
+  letter-spacing: 0.02em;
+}
+
+.time-display .date-part {
+  font-size: 0.8rem;
+  color: var(--stone);
+  font-family: 'Inter', sans-serif;
+  font-weight: 500;
+  display: block;
+  margin-top: 4px;
+}
+
+/* ========== Form Fields ========== */
+.form-group {
+  margin-bottom: 14px;
+}
+
+.form-group:last-child {
+  margin-bottom: 0;
+}
+
+.form-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+}
+
+.form-row .form-group {
+  margin-bottom: 0;
+}
+
+label {
+  display: block;
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: var(--fern);
+  margin-bottom: 6px;
+  letter-spacing: 0.02em;
+}
+
+label .required {
+  color: var(--summit);
+  margin-left: 2px;
+}
+
+input[type="text"],
+input[type="tel"],
+input[type="number"],
+input[type="date"],
+select,
+textarea {
+  width: 100%;
+  background: rgba(15, 31, 23, 0.6);
+  border: 1.5px solid rgba(82, 183, 136, 0.2);
+  border-radius: var(--radius-sm);
+  padding: 12px 14px;
+  font-family: 'Inter', sans-serif;
+  font-size: 0.9rem;
+  color: var(--white);
+  transition: var(--transition);
+  outline: none;
+  -webkit-appearance: none;
+  appearance: none;
+}
+
+input::placeholder,
+textarea::placeholder {
+  color: rgba(140, 154, 142, 0.6);
+}
+
+input:focus,
+select:focus,
+textarea:focus {
+  border-color: var(--fern);
+  box-shadow: 0 0 0 3px rgba(82, 183, 136, 0.15);
+  background: rgba(15, 31, 23, 0.8);
+}
+
+input.error,
+select.error,
+textarea.error {
+  border-color: #e74c3c;
+  box-shadow: 0 0 0 3px rgba(231, 76, 60, 0.15);
+}
+
+select {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 12 12'%3E%3Cpath fill='%2352b788' d='M6 8.825L0.575 3.4l.85-.85L6 7.125 10.575 2.55l.85.85z'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 14px center;
+  padding-right: 36px;
+}
+
+select option {
+  background: var(--forest);
+  color: var(--mist);
+}
+
+textarea {
+  resize: vertical;
+  min-height: 80px;
+}
+
+input[type="date"] {
+  color-scheme: dark;
+}
+
+/* ========== Checkbox ========== */
+.checkbox-group {
+  margin-bottom: 12px;
+}
+
+.checkbox-label {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  cursor: pointer;
+  font-size: 0.82rem;
+  color: var(--stone);
+  line-height: 1.5;
+  padding: 8px 0;
+  transition: color var(--transition);
+}
+
+.checkbox-label:hover {
+  color: var(--mist);
+}
+
+.checkbox-label input[type="checkbox"] {
+  appearance: none;
+  -webkit-appearance: none;
+  width: 20px;
+  height: 20px;
+  min-width: 20px;
+  border: 2px solid rgba(82, 183, 136, 0.35);
+  border-radius: 6px;
+  background: rgba(15, 31, 23, 0.5);
+  cursor: pointer;
+  transition: var(--transition);
+  position: relative;
+  margin-top: 1px;
+}
+
+.checkbox-label input[type="checkbox"]:checked {
+  background: var(--fern);
+  border-color: var(--fern);
+}
+
+.checkbox-label input[type="checkbox"]:checked::after {
+  content: '✓';
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--forest);
+}
+
+.checkbox-label input[type="checkbox"].error {
+  border-color: #e74c3c;
+  box-shadow: 0 0 0 3px rgba(231, 76, 60, 0.15);
+}
+
+/* ========== Submit Button ========== */
+.btn-primary {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  width: 100%;
+  padding: 16px 24px;
+  font-family: 'Syne', sans-serif;
+  font-size: 1rem;
+  font-weight: 700;
+  color: var(--forest);
+  background: linear-gradient(135deg, var(--fern), var(--moss));
+  border: none;
+  border-radius: var(--radius);
+  cursor: pointer;
+  transition: var(--transition);
+  position: relative;
+  overflow: hidden;
+  letter-spacing: 0.01em;
+}
+
+.btn-primary::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(135deg, transparent, rgba(255,255,255,0.15));
+  opacity: 0;
+  transition: var(--transition);
+}
+
+.btn-primary:hover::before {
+  opacity: 1;
+}
+
+.btn-primary:active {
+  transform: scale(0.98);
+}
+
+.btn-primary:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.btn-primary.loading {
+  pointer-events: none;
+}
+
+.btn-primary.loading .btn-text {
+  opacity: 0;
+}
+
+.btn-primary.loading::after {
+  content: '';
+  position: absolute;
+  width: 22px;
+  height: 22px;
+  border: 3px solid rgba(15,31,23,0.2);
+  border-top-color: var(--forest);
+  border-radius: 50%;
+  animation: spin 0.8s linear infinite;
+}
+
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}
+
+.btn-secondary {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  width: 100%;
+  padding: 14px 24px;
+  font-family: 'Syne', sans-serif;
+  font-size: 0.9rem;
+  font-weight: 700;
+  color: var(--fern);
+  background: rgba(82, 183, 136, 0.1);
+  border: 1.5px solid rgba(82, 183, 136, 0.3);
+  border-radius: var(--radius);
+  cursor: pointer;
+  transition: var(--transition);
+}
+
+.btn-secondary:hover {
+  background: rgba(82, 183, 136, 0.18);
+  border-color: var(--fern);
+}
+
+.btn-secondary:active {
+  transform: scale(0.98);
+}
+
+.btn-group {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+/* ========== Toast ========== */
+.toast-container {
+  position: fixed;
+  top: 16px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 9999;
+  width: calc(100% - 32px);
+  max-width: 460px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  pointer-events: none;
+}
+
+.toast {
+  background: rgba(231, 76, 60, 0.95);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  color: var(--white);
+  padding: 14px 18px;
+  border-radius: var(--radius-sm);
+  font-size: 0.85rem;
+  font-weight: 500;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  box-shadow: 0 8px 24px rgba(0,0,0,0.4);
+  pointer-events: auto;
+  animation: toastIn 0.35s ease-out, toastOut 0.3s 3s ease-in forwards;
+}
+
+.toast.success {
+  background: rgba(45, 106, 79, 0.95);
+}
+
+@keyframes toastIn {
+  0% { opacity: 0; transform: translateY(-16px) scale(0.96); }
+  100% { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+@keyframes toastOut {
+  0% { opacity: 1; transform: translateY(0); }
+  100% { opacity: 0; transform: translateY(-16px); }
+}
+
+/* ========== SCREEN 2: Receipt ========== */
+.success-section {
+  text-align: center;
+  padding: 40px 16px 8px;
+}
+
+.success-checkmark {
+  width: 72px;
+  height: 72px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, var(--fern), var(--moss));
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 20px;
+  animation: checkPop 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+  box-shadow: 0 0 40px rgba(82, 183, 136, 0.35);
+}
+
+.success-checkmark svg {
+  width: 32px;
+  height: 32px;
+  stroke: var(--forest);
+  stroke-width: 3;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  fill: none;
+  stroke-dasharray: 50;
+  stroke-dashoffset: 50;
+  animation: drawCheck 0.5s 0.3s ease-out forwards;
+}
+
+@keyframes checkPop {
+  0% { transform: scale(0); opacity: 0; }
+  60% { transform: scale(1.15); }
+  100% { transform: scale(1); opacity: 1; }
+}
+
+@keyframes drawCheck {
+  to { stroke-dashoffset: 0; }
+}
+
+.success-section h2 {
+  font-size: 1.5rem;
+  color: var(--white);
+  margin-bottom: 8px;
+}
+
+.success-section p {
+  font-size: 0.85rem;
+  color: var(--stone);
+}
+
+/* Receipt card */
+.receipt-card {
+  background: linear-gradient(180deg, #1a2e22 0%, #0f1f17 100%);
+  border: 1px solid rgba(82,183,136,0.2);
+  border-radius: var(--radius);
+  overflow: hidden;
+  box-shadow: 0 12px 40px rgba(0,0,0,0.5);
+}
+
+.receipt-header {
+  background: linear-gradient(135deg, rgba(45,106,79,0.5), rgba(82,183,136,0.2));
+  padding: 20px;
+  text-align: center;
+  border-bottom: 1px dashed rgba(82,183,136,0.25);
+}
+
+.receipt-logo {
+  font-size: 2rem;
+  margin-bottom: 6px;
+}
+
+.receipt-header h3 {
+  font-family: 'Syne', sans-serif;
+  font-size: 0.8rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  color: var(--fern);
+  text-transform: uppercase;
+  margin-bottom: 4px;
+}
+
+.receipt-header .peak-name {
+  font-family: 'Syne', sans-serif;
+  font-size: 1.1rem;
+  font-weight: 800;
+  color: var(--white);
+}
+
+.receipt-id {
+  display: inline-block;
+  background: rgba(244,162,89,0.15);
+  border: 1px solid rgba(244,162,89,0.3);
+  color: var(--summit);
+  font-family: 'Syne', sans-serif;
+  font-weight: 700;
+  font-size: 0.85rem;
+  padding: 6px 14px;
+  border-radius: 8px;
+  margin-top: 10px;
+  letter-spacing: 0.04em;
+}
+
+.receipt-body {
+  padding: 20px;
+}
+
+.receipt-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  padding: 8px 0;
+  border-bottom: 1px solid rgba(82,183,136,0.08);
+  gap: 12px;
+}
+
+.receipt-row:last-child {
+  border-bottom: none;
+}
+
+.receipt-label {
+  font-size: 0.75rem;
+  color: var(--stone);
+  font-weight: 500;
+  min-width: 100px;
+  flex-shrink: 0;
+}
+
+.receipt-value {
+  font-size: 0.82rem;
+  color: var(--white);
+  font-weight: 600;
+  text-align: right;
+  word-break: break-word;
+}
+
+.receipt-footer {
+  border-top: 1px dashed rgba(82,183,136,0.25);
+  padding: 16px 20px;
+  text-align: center;
+}
+
+.receipt-footer p {
+  font-size: 0.75rem;
+  color: var(--stone);
+  font-weight: 500;
+}
+
+.receipt-footer .officer-note {
+  font-size: 0.8rem;
+  color: var(--fern);
+  font-weight: 600;
+  margin-top: 6px;
+}
+
+/* Zigzag tear */
+.receipt-tear {
+  height: 12px;
+  background: repeating-linear-gradient(
+    90deg,
+    transparent 0px,
+    transparent 8px,
+    rgba(82,183,136,0.15) 8px,
+    rgba(82,183,136,0.15) 9px
+  );
+  position: relative;
+}
+
+.receipt-tear::before {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  height: 8px;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='8' viewBox='0 0 16 8'%3E%3Cpath d='M0 8 L8 0 L16 8' fill='%230f1f17'/%3E%3C/svg%3E") repeat-x;
+}
+
+/* ========== SCREEN 3: SOP ========== */
+.sop-header {
+  text-align: center;
+  padding: 32px 8px 8px;
+}
+
+.sop-header h2 {
+  font-size: 1.35rem;
+  color: var(--white);
+  margin-bottom: 8px;
+}
+
+.sop-header p {
+  font-size: 0.85rem;
+  color: var(--stone);
+}
+
+.sop-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+}
+
+.sop-card {
+  padding: 16px;
+  border-radius: var(--radius);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid;
+  transition: var(--transition);
+}
+
+.sop-card:hover {
+  transform: translateY(-2px);
+}
+
+.sop-card h4 {
+  font-size: 0.8rem;
+  margin-bottom: 8px;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.sop-card .emoji-icon {
+  font-size: 1.2rem;
+}
+
+.sop-card ul {
+  list-style: none;
+  padding: 0;
+}
+
+.sop-card li {
+  font-size: 0.72rem;
+  color: var(--stone);
+  padding: 3px 0;
+  padding-left: 12px;
+  position: relative;
+  line-height: 1.4;
+}
+
+.sop-card li::before {
+  content: '•';
+  position: absolute;
+  left: 0;
+  color: inherit;
+}
+
+/* SOP card variants */
+.sop-card.red {
+  background: rgba(180, 40, 40, 0.12);
+  border-color: rgba(220, 60, 60, 0.25);
+}
+.sop-card.red h4 { color: #f07070; }
+.sop-card.red li { color: #d4a0a0; }
+
+.sop-card.orange {
+  background: rgba(244, 162, 89, 0.1);
+  border-color: rgba(244, 162, 89, 0.25);
+}
+.sop-card.orange h4 { color: var(--summit); }
+.sop-card.orange li { color: #c8a888; }
+
+.sop-card.green {
+  background: rgba(82, 183, 136, 0.1);
+  border-color: rgba(82, 183, 136, 0.2);
+}
+.sop-card.green h4 { color: var(--fern); }
+.sop-card.green li { color: #a0c8b0; }
+
+.sop-card.earth-tone {
+  background: rgba(92, 64, 51, 0.15);
+  border-color: rgba(92, 64, 51, 0.3);
+}
+.sop-card.earth-tone h4 { color: #c4956a; }
+.sop-card.earth-tone li { color: #b0a090; }
+
+/* Emergency contact */
+.emergency-card {
+  background: linear-gradient(135deg, rgba(244,162,89,0.12), rgba(92,64,51,0.15));
+  border: 1px solid rgba(244,162,89,0.25);
+  border-radius: var(--radius);
+  padding: 18px;
+  text-align: center;
+}
+
+.emergency-card .emoji-big {
+  font-size: 1.5rem;
+  margin-bottom: 8px;
+}
+
+.emergency-card h4 {
+  font-family: 'Syne', sans-serif;
+  font-size: 0.85rem;
+  color: var(--summit);
+  margin-bottom: 6px;
+}
+
+.emergency-card .phone {
+  font-family: 'Syne', sans-serif;
+  font-size: 1.15rem;
+  font-weight: 800;
+  color: var(--white);
+  letter-spacing: 0.04em;
+}
+
+/* Footer */
+.app-footer {
+  text-align: center;
+  padding: 32px 16px 16px;
+  font-size: 0.75rem;
+  color: var(--stone);
+  opacity: 0.7;
+  line-height: 1.6;
+}
+
+/* ========== Notice Card ========== */
+.notice-card {
+  background: linear-gradient(135deg, rgba(45,106,79,0.25), rgba(82,183,136,0.08));
+  border: 1px solid rgba(82,183,136,0.2);
+  border-radius: var(--radius);
+  padding: 24px 20px;
+  text-align: center;
+}
+
+.notice-card .notice-icon {
+  font-size: 2rem;
+  margin-bottom: 12px;
+}
+
+.notice-card p {
+  font-size: 0.85rem;
+  color: var(--stone);
+  line-height: 1.6;
+}
+
+/* ========== Responsive Desktop ========== */
+@media (min-width: 481px) {
+  .app {
+    padding: 24px 20px 60px;
+  }
+
+  .hero h1 {
+    font-size: 2.1rem;
+  }
+
+  .card {
+    padding: 24px;
+  }
+}
+
+/* ========== A11y ========== */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+</style>
+</head>
+<body>
+<div class="toast-container" id="toast-container"></div>
+
+<div class="app">
+  <!-- ==================== SCREEN 1: FORM ==================== -->
+  <div class="screen active" id="form-screen">
+
+    <!-- Hero -->
+    <div class="hero">
+      <span class="eyebrow">⛰ Pokdarwis [Nama Pokdarwis]</span>
+      <span class="hero-icon">🏔️</span>
+      <h1>Selamat Datang di<br><span class="accent">Puncak Distoroto</span></h1>
+      <p class="subtitle">Isi buku tamu sebelum memulai pendakian. Data tersimpan otomatis ke pos petugas.</p>
+    </div>
+
+    <!-- Auto-time -->
+    <div class="card time-card">
+      <div class="card-title"><span class="emoji">📅</span> Waktu Kedatangan</div>
+      <div class="time-display">
+        <span id="live-time">--:--:--</span>
+        <span class="date-part" id="live-date">Memuat...</span>
+      </div>
+    </div>
+
+    <!-- Data Pendaki -->
+    <div class="card">
+      <div class="card-title"><span class="emoji">👤</span> Data Pendaki</div>
+      <form id="hiker-form" novalidate>
+        <div class="form-group">
+          <label for="nama">Nama Lengkap <span class="required">*</span></label>
+          <input type="text" id="nama" placeholder="Masukkan nama lengkap" required autocomplete="name">
+        </div>
+        <div class="form-group">
+          <label for="nik">NIK <span class="required">*</span></label>
+          <input type="tel" id="nik" placeholder="16 digit NIK" maxlength="16" required inputmode="numeric" pattern="[0-9]{16}">
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label for="gender">Jenis Kelamin <span class="required">*</span></label>
+            <select id="gender" required>
+              <option value="" disabled selected>Pilih</option>
+              <option value="Laki-laki">Laki-laki</option>
+              <option value="Perempuan">Perempuan</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label for="usia">Usia <span class="required">*</span></label>
+            <input type="number" id="usia" placeholder="Tahun" min="10" max="99" required inputmode="numeric">
+          </div>
+        </div>
+        <div class="form-group">
+          <label for="hp">No. HP / WhatsApp <span class="required">*</span></label>
+          <input type="tel" id="hp" placeholder="Contoh: 081234567890" required inputmode="tel">
+        </div>
+        <div class="form-group">
+          <label for="asal">Asal Kota / Kabupaten <span class="required">*</span></label>
+          <input type="text" id="asal" placeholder="Contoh: Kab. Banjarnegara" required>
+        </div>
+      </form>
+    </div>
+
+    <!-- Tanggal Pendakian -->
+    <div class="card">
+      <div class="card-title"><span class="emoji">📅</span> Tanggal Pendakian</div>
+      <div class="form-group">
+        <label for="tanggal">Tanggal Pendakian <span class="required">*</span></label>
+        <input type="date" id="tanggal" required>
+      </div>
+    </div>
+
+    <!-- Data Darurat -->
+    <div class="card">
+      <div class="card-title"><span class="emoji">🆘</span> Data Darurat</div>
+      <div class="form-group">
+        <label for="kontak-nama">Nama Kontak Darurat <span class="required">*</span></label>
+        <input type="text" id="kontak-nama" placeholder="Nama keluarga/teman" required>
+      </div>
+      <div class="form-group">
+        <label for="kontak-hp">No. HP Kontak Darurat <span class="required">*</span></label>
+        <input type="tel" id="kontak-hp" placeholder="No. HP yang bisa dihubungi" required inputmode="tel">
+      </div>
+      <div class="form-group">
+        <label for="riwayat">Riwayat Penyakit</label>
+        <textarea id="riwayat" placeholder="Contoh: asma, jantung, alergi obat, dll."></textarea>
+      </div>
+    </div>
+
+    <!-- Persetujuan -->
+    <div class="card">
+      <div class="card-title"><span class="emoji">📜</span> Persetujuan</div>
+      <div class="checkbox-group">
+        <label class="checkbox-label">
+          <input type="checkbox" id="agree-safety">
+          <span>Saya bertanggung jawab penuh atas keselamatan diri sendiri selama pendakian</span>
+        </label>
+      </div>
+      <div class="checkbox-group">
+        <label class="checkbox-label">
+          <input type="checkbox" id="agree-data">
+          <span>Saya bersedia data ini disimpan oleh Pokdarwis untuk keperluan keamanan dan pendataan</span>
+        </label>
+      </div>
+    </div>
+
+    <!-- Submit -->
+    <button type="button" class="btn-primary" id="btn-submit">
+      <span class="btn-text">Daftar & Lanjut ke SOP Pendakian →</span>
+    </button>
+  </div>
+
+  <!-- ==================== SCREEN 2: RECEIPT ==================== -->
+  <div class="screen" id="receipt-screen">
+
+    <div class="success-section">
+      <div class="success-checkmark">
+        <svg viewBox="0 0 24 24"><polyline points="6 12 10 16 18 8"/></svg>
+      </div>
+      <h2>Pendaftaran Berhasil!</h2>
+      <p>Simpan bukti registrasi ini sebelum melanjutkan</p>
+    </div>
+
+    <!-- Receipt Card -->
+    <div class="receipt-card" id="receipt-card">
+      <div class="receipt-header">
+        <div class="receipt-logo">🏔️</div>
+        <h3>Bukti Registrasi Pendakian</h3>
+        <div class="peak-name">Puncak Distoroto</div>
+        <div class="receipt-id" id="receipt-id">DST-00000000-0000</div>
+      </div>
+      <div class="receipt-tear"></div>
+      <div class="receipt-body" id="receipt-body">
+        <!-- Populated by JS -->
+      </div>
+      <div class="receipt-footer">
+        <p>Pokdarwis [Nama Pokdarwis]</p>
+        <div class="officer-note">📋 Tunjukkan bukti ini kepada petugas</div>
+      </div>
+    </div>
+
+    <!-- Buttons -->
+    <div class="btn-group">
+      <button type="button" class="btn-primary" id="btn-download">
+        <span class="btn-text">📥 Simpan Bukti</span>
+      </button>
+      <button type="button" class="btn-secondary" id="btn-to-sop">
+        📋 Lanjut Baca SOP →
+      </button>
+    </div>
+  </div>
+
+  <!-- ==================== SCREEN 3: SOP ==================== -->
+  <div class="screen" id="sop-screen">
+
+    <div class="sop-header">
+      <span class="hero-icon" style="font-size:2.5rem;">⛰️</span>
+      <h2>SOP Pendakian<br>Puncak Distoroto</h2>
+      <p>Wajib dibaca oleh seluruh pendaki</p>
+    </div>
+
+    <!-- Notice -->
+    <div class="notice-card">
+      <div class="notice-icon">📝</div>
+      <p>Konten SOP pendakian akan segera ditambahkan. Silakan ikuti arahan petugas di lapangan.</p>
+    </div>
+
+    <!-- SOP Grid -->
+    <div class="sop-grid">
+      <div class="sop-card red">
+        <h4><span class="emoji-icon">🚫</span> LARANGAN</h4>
+        <ul>
+          <li>Membuang sampah sembarangan</li>
+          <li>Menyalakan api di area terlarang</li>
+          <li>Merusak flora & fauna</li>
+          <li>Mendaki di luar jalur resmi</li>
+        </ul>
+      </div>
+      <div class="sop-card orange">
+        <h4><span class="emoji-icon">🎒</span> PERLENGKAPAN</h4>
+        <ul>
+          <li>Sepatu gunung / tracking</li>
+          <li>Jas hujan / ponco</li>
+          <li>Air minum 2 liter</li>
+          <li>Senter / headlamp</li>
+        </ul>
+      </div>
+      <div class="sop-card green">
+        <h4><span class="emoji-icon">🆘</span> DARURAT</h4>
+        <ul>
+          <li>Hubungi petugas pos</li>
+          <li>Jangan panik, tetap di jalur</li>
+          <li>Gunakan peluit darurat</li>
+          <li>Tunggu di titik aman</li>
+        </ul>
+      </div>
+      <div class="sop-card earth-tone">
+        <h4><span class="emoji-icon">🌿</span> ETIKA</h4>
+        <ul>
+          <li>Bawa turun semua sampah</li>
+          <li>Hormati pendaki lain</li>
+          <li>Jaga ketenangan alam</li>
+          <li>Patuhi batas kemampuan</li>
+        </ul>
+      </div>
+    </div>
+
+    <!-- Emergency Contact -->
+    <div class="emergency-card">
+      <div class="emoji-big">📞</div>
+      <h4>Kontak Darurat Pos Distoroto</h4>
+      <div class="phone">0812-XXXX-XXXX</div>
+    </div>
+
+    <!-- Footer -->
+    <div class="app-footer">
+      Puncak Distoroto · Pokdarwis [Nama Pokdarwis]<br>Selamat mendaki! 🏔️
+    </div>
+  </div>
+</div>
+
+<script>
+// ========== CONFIG ==========
+const APPS_SCRIPT_URL = '';
+
+// ========== LIVE CLOCK ==========
+function updateClock() {
+  const now = new Date();
+  const timeOpts = { hour: '2-digit', minute: '2-digit', second: '2-digit', hour12: false };
+  const dateOpts = { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' };
+  document.getElementById('live-time').textContent = now.toLocaleTimeString('id-ID', timeOpts);
+  document.getElementById('live-date').textContent = now.toLocaleDateString('id-ID', dateOpts);
+}
+updateClock();
+setInterval(updateClock, 1000);
+
+// ========== DEFAULT DATE ==========
+(function setDefaultDate() {
+  const today = new Date();
+  const yyyy = today.getFullYear();
+  const mm = String(today.getMonth() + 1).padStart(2, '0');
+  const dd = String(today.getDate()).padStart(2, '0');
+  document.getElementById('tanggal').value = `${yyyy}-${mm}-${dd}`;
+})();
+
+// ========== TOAST ==========
+function showToast(message, type = 'error') {
+  const container = document.getElementById('toast-container');
+  const toast = document.createElement('div');
+  toast.className = `toast ${type}`;
+  toast.innerHTML = `<span>${type === 'error' ? '⚠️' : '✅'}</span> ${message}`;
+  container.appendChild(toast);
+  setTimeout(() => toast.remove(), 3500);
+}
+
+// ========== SCREEN NAVIGATION ==========
+function showScreen(screenId) {
+  document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
+  const target = document.getElementById(screenId);
+  target.classList.add('active');
+  // Force re-trigger animation
+  target.style.animation = 'none';
+  target.offsetHeight; // reflow
+  target.style.animation = '';
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+// ========== VALIDATION ==========
+function clearErrors() {
+  document.querySelectorAll('.error').forEach(el => el.classList.remove('error'));
+}
+
+function markError(el) {
+  el.classList.add('error');
+  el.addEventListener('input', () => el.classList.remove('error'), { once: true });
+  el.addEventListener('change', () => el.classList.remove('error'), { once: true });
+}
+
+function validateForm() {
+  clearErrors();
+  const errors = [];
+
+  const nama = document.getElementById('nama');
+  const nik = document.getElementById('nik');
+  const gender = document.getElementById('gender');
+  const usia = document.getElementById('usia');
+  const hp = document.getElementById('hp');
+  const asal = document.getElementById('asal');
+  const tanggal = document.getElementById('tanggal');
+  const kontakNama = document.getElementById('kontak-nama');
+  const kontakHp = document.getElementById('kontak-hp');
+  const agreeSafety = document.getElementById('agree-safety');
+  const agreeData = document.getElementById('agree-data');
+
+  if (!nama.value.trim()) { markError(nama); errors.push('Nama lengkap wajib diisi'); }
+  if (!nik.value.trim() || nik.value.trim().length !== 16 || !/^\d{16}$/.test(nik.value.trim())) {
+    markError(nik); errors.push('NIK harus 16 digit angka');
+  }
+  if (!gender.value) { markError(gender); errors.push('Jenis kelamin wajib dipilih'); }
+  const usiaVal = parseInt(usia.value);
+  if (!usia.value || isNaN(usiaVal) || usiaVal < 10 || usiaVal > 99) {
+    markError(usia); errors.push('Usia harus antara 10 - 99 tahun');
+  }
+  if (!hp.value.trim()) { markError(hp); errors.push('No. HP wajib diisi'); }
+  if (!asal.value.trim()) { markError(asal); errors.push('Asal kota/kabupaten wajib diisi'); }
+  if (!tanggal.value) { markError(tanggal); errors.push('Tanggal pendakian wajib diisi'); }
+  if (!kontakNama.value.trim()) { markError(kontakNama); errors.push('Nama kontak darurat wajib diisi'); }
+  if (!kontakHp.value.trim()) { markError(kontakHp); errors.push('No. HP kontak darurat wajib diisi'); }
+  if (!agreeSafety.checked) { markError(agreeSafety); errors.push('Persetujuan keselamatan wajib dicentang'); }
+  if (!agreeData.checked) { markError(agreeData); errors.push('Persetujuan data wajib dicentang'); }
+
+  return errors;
+}
+
+// ========== REGISTRATION ID ==========
+function generateRegId() {
+  const now = new Date();
+  const y = now.getFullYear();
+  const m = String(now.getMonth() + 1).padStart(2, '0');
+  const d = String(now.getDate()).padStart(2, '0');
+  const rand = String(Math.floor(1000 + Math.random() * 9000));
+  return `DST-${y}${m}${d}-${rand}`;
+}
+
+// ========== FORMAT DATE FOR DISPLAY ==========
+function formatTanggal(dateStr) {
+  const d = new Date(dateStr + 'T00:00:00');
+  return d.toLocaleDateString('id-ID', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' });
+}
+
+function formatWaktu(isoStr) {
+  const d = new Date(isoStr);
+  return d.toLocaleString('id-ID', {
+    weekday: 'long', day: 'numeric', month: 'long', year: 'numeric',
+    hour: '2-digit', minute: '2-digit', second: '2-digit', hour12: false
+  });
+}
+
+// ========== SAVE & SEND ==========
+function saveRecord(record) {
+  // localStorage
+  let visitors = [];
+  try {
+    visitors = JSON.parse(localStorage.getItem('distoroto_visitors') || '[]');
+  } catch(e) { visitors = []; }
+  visitors.push(record);
+  localStorage.setItem('distoroto_visitors', JSON.stringify(visitors));
+
+  // Google Sheets
+  if (APPS_SCRIPT_URL) {
+    fetch(APPS_SCRIPT_URL, {
+      method: 'POST',
+      mode: 'no-cors',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(record)
+    }).catch(() => { /* silent fail */ });
+  }
+}
+
+// ========== POPULATE RECEIPT ==========
+function populateReceipt(record, regId) {
+  document.getElementById('receipt-id').textContent = regId;
+
+  const body = document.getElementById('receipt-body');
+  const rows = [
+    ['Nama Lengkap', record.nama],
+    ['NIK', record.nik],
+    ['Jenis Kelamin', record.gender],
+    ['Usia', record.usia + ' tahun'],
+    ['No. HP', record.hp],
+    ['Asal', record.asal],
+    ['Tanggal Pendakian', formatTanggal(record.tanggalPendakian)],
+    ['Kontak Darurat', record.kontakDaruratNama],
+    ['HP Darurat', record.kontakDaruratHP],
+    ['Riwayat Penyakit', record.riwayatPenyakit || '—'],
+    ['Waktu Registrasi', formatWaktu(record.waktu)]
+  ];
+
+  body.innerHTML = rows.map(([label, value]) => `
+    <div class="receipt-row">
+      <span class="receipt-label">${label}</span>
+      <span class="receipt-value">${value}</span>
+    </div>
+  `).join('');
+}
+
+// ========== SUBMIT ==========
+document.getElementById('btn-submit').addEventListener('click', function() {
+  const errors = validateForm();
+
+  if (errors.length > 0) {
+    // Show first error
+    showToast(errors[0], 'error');
+    // Scroll to first error element
+    const firstError = document.querySelector('.error');
+    if (firstError) {
+      firstError.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    }
+    return;
+  }
+
+  const btn = this;
+  btn.classList.add('loading');
+
+  const record = {
+    id: Date.now(),
+    waktu: new Date().toISOString(),
+    nama: document.getElementById('nama').value.trim(),
+    nik: document.getElementById('nik').value.trim(),
+    gender: document.getElementById('gender').value,
+    usia: parseInt(document.getElementById('usia').value),
+    hp: document.getElementById('hp').value.trim(),
+    asal: document.getElementById('asal').value.trim(),
+    tanggalPendakian: document.getElementById('tanggal').value,
+    kontakDaruratNama: document.getElementById('kontak-nama').value.trim(),
+    kontakDaruratHP: document.getElementById('kontak-hp').value.trim(),
+    riwayatPenyakit: document.getElementById('riwayat').value.trim(),
+    persetujuanKeselamatan: true,
+    persetujuanData: true
+  };
+
+  const regId = generateRegId();
+
+  saveRecord(record);
+  populateReceipt(record, regId);
+
+  // Small delay for loading effect
+  setTimeout(() => {
+    btn.classList.remove('loading');
+    showScreen('receipt-screen');
+  }, 600);
+});
+
+// ========== DOWNLOAD RECEIPT ==========
+document.getElementById('btn-download').addEventListener('click', function() {
+  const btn = this;
+  btn.classList.add('loading');
+
+  const receiptCard = document.getElementById('receipt-card');
+
+  html2canvas(receiptCard, {
+    backgroundColor: '#0f1f17',
+    scale: 2,
+    useCORS: true,
+    logging: false
+  }).then(canvas => {
+    const link = document.createElement('a');
+    link.download = `Bukti-Registrasi-Distoroto-${document.getElementById('receipt-id').textContent}.png`;
+    link.href = canvas.toDataURL('image/png');
+    link.click();
+    btn.classList.remove('loading');
+    showToast('Bukti registrasi berhasil disimpan!', 'success');
+  }).catch(() => {
+    btn.classList.remove('loading');
+    showToast('Gagal menyimpan bukti. Coba screenshot manual.', 'error');
+  });
+});
+
+// ========== NAV TO SOP ==========
+document.getElementById('btn-to-sop').addEventListener('click', function() {
+  showScreen('sop-screen');
+});
+
+// ========== NIK: numbers only ==========
+document.getElementById('nik').addEventListener('input', function() {
+  this.value = this.value.replace(/\D/g, '').slice(0, 16);
+});
+</script>
+</body>
+</html>
